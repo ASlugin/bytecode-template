@@ -1,0 +1,143 @@
+{
+  "schemaVersion" : 1,
+  "input" : "C:\\Users\\Aleksandr.Slugin\\dws\\dws-source\\java-labs\\bytecode-template\\src\\main\\resources\\sample.jar",
+  "counts" : {
+    "classEntries" : 10,
+    "classes" : 8,
+    "interfaces" : 2,
+    "ignoredMetadata" : 0
+  },
+  "project" : {
+    "maxInheritanceDepth" : 1,
+    "averageInheritanceDepth" : 0.625,
+    "averageOverriddenMethods" : 0.75,
+    "averageFieldCount" : 0.875,
+    "abc" : {
+      "a" : 6,
+      "b" : 35,
+      "c" : 7,
+      "value" : 36.193922141707716
+    }
+  },
+  "types" : [ {
+    "name" : "AKt",
+    "kind" : "class",
+    "inheritanceDepth" : 0,
+    "overriddenMethods" : 0,
+    "fieldCount" : 0,
+    "abc" : {
+      "a" : 6,
+      "b" : 20,
+      "c" : 7,
+      "value" : 22.022715545545243
+    }
+  }, {
+    "name" : "Abstract",
+    "kind" : "interface",
+    "inheritanceDepth" : null,
+    "overriddenMethods" : null,
+    "fieldCount" : 0,
+    "abc" : {
+      "a" : 0,
+      "b" : 0,
+      "c" : 0,
+      "value" : 0.0
+    }
+  }, {
+    "name" : "P1",
+    "kind" : "class",
+    "inheritanceDepth" : 1,
+    "overriddenMethods" : 1,
+    "fieldCount" : 1,
+    "abc" : {
+      "a" : 0,
+      "b" : 3,
+      "c" : 0,
+      "value" : 3.0
+    }
+  }, {
+    "name" : "P2",
+    "kind" : "class",
+    "inheritanceDepth" : 1,
+    "overriddenMethods" : 1,
+    "fieldCount" : 1,
+    "abc" : {
+      "a" : 0,
+      "b" : 3,
+      "c" : 0,
+      "value" : 3.0
+    }
+  }, {
+    "name" : "P3",
+    "kind" : "class",
+    "inheritanceDepth" : 1,
+    "overriddenMethods" : 1,
+    "fieldCount" : 1,
+    "abc" : {
+      "a" : 0,
+      "b" : 3,
+      "c" : 0,
+      "value" : 3.0
+    }
+  }, {
+    "name" : "P4",
+    "kind" : "class",
+    "inheritanceDepth" : 1,
+    "overriddenMethods" : 1,
+    "fieldCount" : 1,
+    "abc" : {
+      "a" : 0,
+      "b" : 3,
+      "c" : 0,
+      "value" : 3.0
+    }
+  }, {
+    "name" : "Point",
+    "kind" : "class",
+    "inheritanceDepth" : 1,
+    "overriddenMethods" : 1,
+    "fieldCount" : 1,
+    "abc" : {
+      "a" : 0,
+      "b" : 1,
+      "c" : 0,
+      "value" : 1.0
+    }
+  }, {
+    "name" : "X",
+    "kind" : "class",
+    "inheritanceDepth" : 0,
+    "overriddenMethods" : 0,
+    "fieldCount" : 1,
+    "abc" : {
+      "a" : 0,
+      "b" : 1,
+      "c" : 0,
+      "value" : 1.0
+    }
+  }, {
+    "name" : "Y",
+    "kind" : "interface",
+    "inheritanceDepth" : null,
+    "overriddenMethods" : null,
+    "fieldCount" : 0,
+    "abc" : {
+      "a" : 0,
+      "b" : 0,
+      "c" : 0,
+      "value" : 0.0
+    }
+  }, {
+    "name" : "YImpl",
+    "kind" : "class",
+    "inheritanceDepth" : 0,
+    "overriddenMethods" : 1,
+    "fieldCount" : 1,
+    "abc" : {
+      "a" : 0,
+      "b" : 1,
+      "c" : 0,
+      "value" : 1.0
+    }
+  } ]
+}
