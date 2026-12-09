@@ -2,13 +2,14 @@ package org.example;
 
 import org.example.analysis.HierarchyAnalyzer;
 import org.example.analysis.JarAnalyzer;
+import org.example.report.AnalysisReport;
+import org.example.report.ReportWriter;
 
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.util.Locale;
 
 public final class Main {
     private static final String USAGE = """
@@ -20,7 +21,8 @@ public final class Main {
               report.json  Path to the output JSON report (must differ from input).
 
             Exit codes: 0 = success/help, 2 = invalid arguments, 1 = read/analysis/write error.
-            Stage 4: all metrics are computed; JSON report generation is not implemented yet.
+            Analyzes bytecode without running or loading target classes.
+            Creates missing output directories and writes a formatted UTF-8 JSON report.
             """;
 
     private Main() {
@@ -69,23 +71,15 @@ public final class Main {
 
             var result = new JarAnalyzer().analyze(input);
             var hierarchy = new HierarchyAnalyzer().analyze(result.types());
-            out.println("Stage 4: all metrics (JSON report pending).");
-            out.println("Class entries: " + result.classEntries());
-            out.println("Classes: " + result.classCount());
-            out.println("Interfaces: " + result.interfaceCount());
-            out.println("Ignored metadata: " + result.ignoredMetadata());
-            out.printf(Locale.ROOT, "ABC: A=%d, B=%d, C=%d, value=%.10f%n",
-                    result.abc().a(), result.abc().b(), result.abc().c(), result.abc().value());
-            out.println("Maximum inheritance depth: " + hierarchy.maxInheritanceDepth());
-            out.println("Average inheritance depth: " + hierarchy.averageInheritanceDepth());
-            out.println("Average field count: " + hierarchy.averageFieldCount());
-            out.println("Average overridden methods: " + hierarchy.averageOverriddenMethods());
-            err.println("JSON report generation is not implemented yet. No report was written.");
-            return 1;
+            var report = AnalysisReport.from(input, result, hierarchy);
+            var writer = new ReportWriter();
+            writer.write(output, report);
+            writer.printSummary(out, output, report);
+            return 0;
         } catch (InvalidPathException e) {
             return argumentError("Invalid path: " + e.getMessage(), err);
         } catch (IOException | SecurityException e) {
-            err.println("Error: cannot read input JAR or access output path: " + e.getMessage());
+            err.println("Error: " + e.getMessage());
             return 1;
         }
     }
