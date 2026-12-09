@@ -80,6 +80,7 @@ class HierarchyAnalyzerTest {
             assertEquals(0, result.maxInheritanceDepth());
             assertNull(result.averageInheritanceDepth());
             assertNull(result.averageFieldCount());
+            assertNull(result.averageOverriddenMethods());
             assertTrue(result.classes().isEmpty());
         }
     }

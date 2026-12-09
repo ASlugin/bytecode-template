@@ -20,7 +20,7 @@ public final class Main {
               report.json  Path to the output JSON report (must differ from input).
 
             Exit codes: 0 = success/help, 2 = invalid arguments, 1 = read/analysis/write error.
-            Stage 3: ABC, inheritance and fields; overrides and JSON reports are not implemented yet.
+            Stage 4: all metrics are computed; JSON report generation is not implemented yet.
             """;
 
     private Main() {
@@ -69,7 +69,7 @@ public final class Main {
 
             var result = new JarAnalyzer().analyze(input);
             var hierarchy = new HierarchyAnalyzer().analyze(result.types());
-            out.println("Stage 3: ABC, inheritance and fields (partial analysis).");
+            out.println("Stage 4: all metrics (JSON report pending).");
             out.println("Class entries: " + result.classEntries());
             out.println("Classes: " + result.classCount());
             out.println("Interfaces: " + result.interfaceCount());
@@ -79,7 +79,8 @@ public final class Main {
             out.println("Maximum inheritance depth: " + hierarchy.maxInheritanceDepth());
             out.println("Average inheritance depth: " + hierarchy.averageInheritanceDepth());
             out.println("Average field count: " + hierarchy.averageFieldCount());
-            err.println("Full analysis and JSON reports are not implemented yet. No report was written.");
+            out.println("Average overridden methods: " + hierarchy.averageOverriddenMethods());
+            err.println("JSON report generation is not implemented yet. No report was written.");
             return 1;
         } catch (InvalidPathException e) {
             return argumentError("Invalid path: " + e.getMessage(), err);
