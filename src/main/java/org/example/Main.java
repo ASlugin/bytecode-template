@@ -1,5 +1,6 @@
 package org.example;
 
+import org.example.analysis.HierarchyAnalyzer;
 import org.example.analysis.JarAnalyzer;
 
 import java.io.IOException;
@@ -19,7 +20,7 @@ public final class Main {
               report.json  Path to the output JSON report (must differ from input).
 
             Exit codes: 0 = success/help, 2 = invalid arguments, 1 = read/analysis/write error.
-            Stage 2: JAR reading and ABC only; full analysis and JSON reports are not implemented yet.
+            Stage 3: ABC, inheritance and fields; overrides and JSON reports are not implemented yet.
             """;
 
     private Main() {
@@ -67,13 +68,17 @@ public final class Main {
             }
 
             var result = new JarAnalyzer().analyze(input);
-            out.println("Stage 2: JAR contents and ABC (partial analysis).");
+            var hierarchy = new HierarchyAnalyzer().analyze(result.types());
+            out.println("Stage 3: ABC, inheritance and fields (partial analysis).");
             out.println("Class entries: " + result.classEntries());
             out.println("Classes: " + result.classCount());
             out.println("Interfaces: " + result.interfaceCount());
             out.println("Ignored metadata: " + result.ignoredMetadata());
             out.printf(Locale.ROOT, "ABC: A=%d, B=%d, C=%d, value=%.10f%n",
                     result.abc().a(), result.abc().b(), result.abc().c(), result.abc().value());
+            out.println("Maximum inheritance depth: " + hierarchy.maxInheritanceDepth());
+            out.println("Average inheritance depth: " + hierarchy.averageInheritanceDepth());
+            out.println("Average field count: " + hierarchy.averageFieldCount());
             err.println("Full analysis and JSON reports are not implemented yet. No report was written.");
             return 1;
         } catch (InvalidPathException e) {
