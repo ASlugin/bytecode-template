@@ -11,9 +11,9 @@ import static org.objectweb.asm.Opcodes.*;
 
 public class HierarchyAnalyzer {
 
-    public Result analyze(Map<String, TypeInfo> types) throws IOException {
+    public HierarchyMetrics analyze(Map<String, TypeInfo> types) throws IOException {
         var depths = new HashMap<String, Integer>();
-        for (var type : types.values()) {
+        for (TypeInfo type : types.values()) {
             if (!type.isInterface()) {
                 depth(type.name(), types, depths);
             }
@@ -43,14 +43,20 @@ public class HierarchyAnalyzer {
             overriddenSum += overridden;
         }
         int count = classes.size();
-        return new Result(classes, maxDepth,
-                count == 0 ? null : (double) depthSum / count,
-                count == 0 ? null : (double) fieldSum / count,
-                count == 0 ? null : (double) overriddenSum / count);
+        return new HierarchyMetrics(
+            classes,
+            maxDepth,
+            count == 0 ? null : (double) depthSum / count,
+            count == 0 ? null : (double) fieldSum / count,
+            count == 0 ? null : (double) overriddenSum / count
+        );
     }
 
-    private static int depth(String name, Map<String, TypeInfo> types, Map<String, Integer> depths)
-            throws IOException {
+    private static int depth(
+        String name,
+        Map<String, TypeInfo> types,
+        Map<String, Integer> depths
+    ) throws IOException {
         var path = new ArrayList<String>();
         var visiting = new HashSet<String>();
         TypeInfo current = types.get(name);
@@ -89,9 +95,9 @@ public class HierarchyAnalyzer {
 
     private static Map<String, Map<MethodSignature, MethodInfo>> indexMethods(Map<String, TypeInfo> types) {
         var declarations = new HashMap<String, Map<MethodSignature, MethodInfo>>();
-        for (var type : types.values()) {
+        for (TypeInfo type : types.values()) {
             var methods = new HashMap<MethodSignature, MethodInfo>();
-            for (var method : type.methods()) {
+            for (MethodInfo method : type.methods()) {
                 methods.put(signature(method), method);
             }
             declarations.put(type.name(), methods);
@@ -210,7 +216,7 @@ public class HierarchyAnalyzer {
         int overriddenMethods
     ) { }
 
-    public record Result(
+    public record HierarchyMetrics(
         Map<String, ClassMetrics> classes,
         int maxInheritanceDepth,
         Double averageInheritanceDepth,
@@ -218,7 +224,7 @@ public class HierarchyAnalyzer {
         Double averageOverriddenMethods
     ) {
 
-        public Result {
+        public HierarchyMetrics {
             classes = Map.copyOf(classes);
         }
 

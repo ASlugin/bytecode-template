@@ -240,7 +240,7 @@ class OverriddenMethodsTest {
                 name.equals("X") || name.equals("AKt") ? 0 : 1, metrics.overriddenMethods(), name));
     }
 
-    private JarAnalyzer.Result fixtureJar(String... names) throws IOException {
+    private JarAnalyzer.JarAnalysis fixtureJar(String... names) throws IOException {
         Path path = tempDir.resolve("fixtures.jar");
         try (var jar = new JarOutputStream(Files.newOutputStream(path))) {
             for (String name : names) {

@@ -1,7 +1,7 @@
 package org.example.report;
 
-import org.example.analysis.HierarchyAnalyzer;
-import org.example.analysis.JarAnalyzer;
+import org.example.analysis.HierarchyAnalyzer.HierarchyMetrics;
+import org.example.analysis.JarAnalyzer.JarAnalysis;
 import org.example.model.AbcMetrics;
 import org.example.model.TypeInfo;
 
@@ -23,7 +23,7 @@ public record AnalysisReport(
         types = List.copyOf(types);
     }
 
-    public static AnalysisReport from(Path input, JarAnalyzer.Result jar, HierarchyAnalyzer.Result hierarchy) {
+    public static AnalysisReport from(Path input, JarAnalysis jar, HierarchyMetrics hierarchy) {
 
         var counts = new Counts(jar.classEntries(), jar.classCount(), jar.interfaceCount(), jar.ignoredMetadata());
         var project = new ProjectMetrics(

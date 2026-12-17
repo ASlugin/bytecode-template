@@ -72,7 +72,7 @@ class AnalysisReportTest {
                 List.of(), List.of(), 3, new AbcMetrics(0, 1, 0));
         for (var types : List.of(Map.<String, TypeInfo>of(), Map.of(api.name(), api))) {
             var abc = types.isEmpty() ? AbcMetrics.ZERO : api.abc();
-            var jar = new JarAnalyzer.Result(types, types.size(), 0, abc);
+            var jar = new JarAnalyzer.JarAnalysis(types, types.size(), 0, abc);
             var report = AnalysisReport.from(Path.of("empty-or-interface.jar"), jar,
                     new HierarchyAnalyzer().analyze(types));
             Path output = tempDir.resolve("report.json");
@@ -101,7 +101,7 @@ class AnalysisReportTest {
         var types = flags.entrySet().stream().map(entry -> new TypeInfo("p/" + entry.getKey() + "$Nested",
                 entry.getValue(), "java/lang/Object", List.of(), List.of(), 0, AbcMetrics.ZERO))
                 .collect(Collectors.toMap(TypeInfo::name, type -> type));
-        var jar = new JarAnalyzer.Result(types, 5, 0, AbcMetrics.ZERO);
+        var jar = new JarAnalyzer.JarAnalysis(types, 5, 0, AbcMetrics.ZERO);
         var report = AnalysisReport.from(Path.of("types.jar"), jar, new HierarchyAnalyzer().analyze(types));
 
         assertEquals(3, report.counts().classes());

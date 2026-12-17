@@ -1,8 +1,11 @@
 package org.example.analysis;
 
+import org.example.analysis.JarAnalyzer.AsmMode;
 import org.example.model.AbcMetrics;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.objectweb.asm.ClassWriter;
 
 import java.io.ByteArrayOutputStream;
@@ -21,6 +24,20 @@ class JarAnalyzerTest {
     Path tempDir;
 
     private final JarAnalyzer analyzer = new JarAnalyzer();
+
+    @ParameterizedTest
+    @ValueSource(strings = {"sample.jar", "fescar.jar", "guava.jar"})
+    void visitorProducesSameAnalysisAsTree(String fileName) throws IOException {
+        Path jar = Path.of("src/main/resources", fileName);
+        var tree = analyzer.analyze(jar, AsmMode.TREE);
+        var visitor = analyzer.analyze(jar, AsmMode.VISITOR);
+
+        assertEquals(tree.classEntries(), visitor.classEntries());
+        assertEquals(tree.ignoredMetadata(), visitor.ignoredMetadata());
+        assertEquals(tree.abc(), visitor.abc());
+        assertEquals(tree.types().keySet(), visitor.types().keySet());
+        tree.types().forEach((name, type) -> assertEquals(type, visitor.types().get(name), name));
+    }
 
     @Test
     void sampleMatchesIndependentAbcReferenceForProjectAndEachClass() throws IOException {

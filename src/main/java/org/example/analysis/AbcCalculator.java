@@ -1,18 +1,20 @@
 package org.example.analysis;
 
 import org.example.model.AbcMetrics;
+import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.MethodNode;
 
 import static org.objectweb.asm.Opcodes.*;
 
 public class AbcCalculator {
 
-    public AbcMetrics calculate(ClassNode type) {
+    public static AbcMetrics calculate(ClassNode type) {
         long a = 0;
         long b = 0;
         long c = 0;
-        for (var method : type.methods) {
-            for (var instruction : method.instructions) {
+        for (MethodNode method : type.methods) {
+            for (AbstractInsnNode instruction : method.instructions) {
                 switch (instruction.getOpcode()) {
                     case ISTORE, LSTORE, FSTORE, DSTORE, ASTORE -> a++;
                     case INVOKEVIRTUAL, INVOKESTATIC, INVOKESPECIAL, INVOKEINTERFACE, INVOKEDYNAMIC -> b++;
