@@ -79,6 +79,18 @@
 3. JSON-отчеты по примерам из директории `src/main/resources`.
 4. Тесты для проверки корректности вычисления метрик.
 
+## Запуск анализатора
+
+Для сборки и запуска нужен JDK 21. Пример для PowerShell:
+
+```powershell
+.\gradlew.bat run "--args=--asm=visitor src/main/resources/sample.jar reports/sample.json"
+```
+
+`--asm=visitor` выбирает реализацию на `ClassVisitor` и `MethodVisitor`.
+`--asm=tree` выбирает обход дерева `ClassNode`. Если параметр опущен, используется `tree`.
+Оба режима выводят сводку в консоль и сохраняют JSON в указанный файл.
+
 ## Дополнительные задания (необязательные)
 
 ### 1. Java Agent для сбора покрытия кода
